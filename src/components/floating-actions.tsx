@@ -29,6 +29,13 @@ export function FloatingActions() {
       const top = footer.getBoundingClientRect().bottom - zone;
       const rise = Math.max(0, Math.min(zone, window.innerHeight - top));
       dock.current.style.translate = `0 ${-rise.toFixed(1)}px`;
+      // On a phone there is no room beside the footer's links, and the footer has its
+      // own WhatsApp and back-to-top links, so the buttons step aside there.
+      const over =
+        window.innerWidth < 768 &&
+        footer.getBoundingClientRect().top < window.innerHeight - 24;
+      dock.current.style.opacity = over ? "0" : "1";
+      dock.current.style.visibility = over ? "hidden" : "visible";
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -59,7 +66,7 @@ export function FloatingActions() {
   return (
     <div
       ref={dock}
-      className={`fixed end-4 bottom-4 z-30 flex flex-col items-end gap-2.5 sm:end-6 sm:bottom-6 print:hidden ${lifted}`}
+      className={`fixed end-4 bottom-4 transition-[opacity,visibility] duration-200 ease-out z-30 flex flex-col items-end gap-2.5 sm:end-6 sm:bottom-6 print:hidden ${lifted}`}
     >
       <button
         type="button"
