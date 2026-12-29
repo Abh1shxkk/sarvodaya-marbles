@@ -3,6 +3,8 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { FloatingActions } from "@/components/floating-actions";
+import { SmoothScroll } from "@/components/smooth-scroll";
+import { StoneScrollbar } from "@/components/stone-scrollbar";
 import { asset } from "@/lib/asset";
 import { display, hanken } from "@/lib/fonts";
 import { site } from "@/lib/site";
@@ -94,6 +96,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <FloatingActions />
+        <StoneScrollbar />
+        <SmoothScroll />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

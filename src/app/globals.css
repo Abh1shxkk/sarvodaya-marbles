@@ -481,6 +481,79 @@
     background-size: 1400px 900px;
   }
 
+  /* ---------- the stone scrollbar ----------
+     Shown only once its script is running on a device with a mouse; until then,
+     and everywhere else, the browser's own scrollbar is used. */
+  html.stone-scroll {
+    scrollbar-width: none;
+  }
+  html.stone-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .stone-track {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 45;
+    width: 14px;
+    border-inline-start: 1px solid var(--c-joint-strong);
+    cursor: pointer;
+    touch-action: none;
+    transition: width 200ms var(--ease-out);
+  }
+  .stone-track[hidden] {
+    display: none;
+  }
+  .stone-track:hover,
+  .stone-track[data-dragging] {
+    width: 20px;
+  }
+  .stone-joints span {
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--c-joint-strong);
+  }
+  .stone-thumb {
+    position: absolute;
+    inset-inline: 2px;
+    top: 0;
+    background-color: var(--kota-900);
+    box-shadow:
+      0 0 0 1px var(--kota-950),
+      0 2px 6px oklch(0 0 0 / 0.3);
+    will-change: translate;
+  }
+  /* A polished edge: one pale line where the slab catches the light. */
+  .stone-thumb::after {
+    content: "";
+    position: absolute;
+    inset-block: 6px;
+    inset-inline-start: 2px;
+    width: 1px;
+    background: oklch(1 0 0 / 0.35);
+  }
+  .stone-track[data-dragging] .stone-thumb {
+    background-color: var(--udaipur-700);
+  }
+  @media print {
+    .stone-track {
+      display: none;
+    }
+  }
+
+  /* The smooth scroller sets these classes on <html>. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
   /* ---------- scroll progress ---------- */
   .progress {
     position: absolute;

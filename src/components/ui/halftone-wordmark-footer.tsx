@@ -14,6 +14,7 @@
 
 import Link from "next/link";
 import * as React from "react";
+import { scrollToTop } from "@/lib/scroll";
 
 export interface HalftonePalette {
   /** The footer background. */
@@ -611,10 +612,7 @@ export default function HalftoneWordmarkFooter({
   }, [key]);
 
   const toTop = () => {
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    scrollToTop();
   };
 
   return (

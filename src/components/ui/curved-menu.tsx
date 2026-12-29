@@ -14,6 +14,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
+import { lockScroll } from "@/lib/scroll";
 
 export interface CurvedNavItem {
   heading: string;
@@ -140,6 +141,7 @@ export default function CurvedMenu({
     const button = trigger.current;
     const prev = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
+    lockScroll(true);
     panel.current?.querySelector<HTMLElement>("[data-close]")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -159,6 +161,7 @@ export default function CurvedMenu({
     document.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.overflow = prev;
+      lockScroll(false);
       document.removeEventListener("keydown", onKey);
       button?.focus();
     };
@@ -222,7 +225,10 @@ export default function CurvedMenu({
               exit="exit"
               className="marble fixed top-0 right-0 z-50 h-dvh w-screen max-w-[40rem] text-ink"
             >
-              <div className="flex h-full flex-col justify-between overflow-y-auto overscroll-contain pt-5">
+              <div
+                data-lenis-prevent
+                className="flex h-full flex-col justify-between overflow-y-auto overscroll-contain pt-5"
+              >
                 <div className="px-[var(--margin)] md:px-16">
                   <div className="flex items-center justify-between border-b border-joint-strong pb-4">
                     <p className="label flex items-center gap-3 text-ink-2">

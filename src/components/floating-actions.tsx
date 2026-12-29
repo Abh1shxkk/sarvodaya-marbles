@@ -3,6 +3,7 @@
 import { ArrowUp } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { scrollToTop } from "@/lib/scroll";
 import { site } from "@/lib/site";
 
 /**
@@ -51,10 +52,7 @@ export function FloatingActions() {
   }, [pathname]);
 
   const toTop = () => {
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    scrollToTop();
     document.getElementById("main")?.focus({ preventScroll: true });
   };
 
