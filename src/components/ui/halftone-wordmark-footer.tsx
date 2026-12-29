@@ -302,6 +302,8 @@ export default function HalftoneWordmarkFooter({
     let ring = { x: 0, y: 0, t: -1 };
     // The rising letter: how far it travels, and how far along it is (0 to 1).
     let liftPx = 0;
+    // Height of the word above the bottom edge: the stretch of scroll over which it comes into view.
+    let wordHeight = 240;
     let lift = reduced ? 1 : 0;
     // Flat arrays: x, y, vx, vy, hx, hy, r, base hy, rises per dot.
     const STRIDE = 9;
@@ -344,6 +346,7 @@ export default function HalftoneWordmarkFooter({
       m.font = o.fontWeight + " " + fit + "px " + o.fontFamily;
       const box = m.measureText(word);
       const cap = box.actualBoundingBoxAscent || fit * 0.72;
+      wordHeight = Math.max(80, cap);
       const c = Math.max(-0.8, Math.min(0.6, o.crop));
       m.fillStyle = "#000";
       m.textBaseline = "alphabetic";
@@ -556,16 +559,19 @@ export default function HalftoneWordmarkFooter({
     root.addEventListener("pointermove", onMove);
     root.addEventListener("pointerleave", onLeave);
     root.addEventListener("pointerdown", onDown);
-    // The letter rises in step with the scroll, across the whole time the footer is
-    // coming into view, and is fully up at the very end of the page.
+    // The letter rises in step with the scroll and is fully up at the very end of the page.
     const onScroll = () => {
       if (reduced || liftPx === 0) return;
       const left =
         document.documentElement.scrollHeight -
         window.innerHeight -
         window.scrollY;
-      const range = Math.max(240, Math.min(h, window.innerHeight) * 0.9);
-      const next = Math.max(0, Math.min(1, 1 - left / range));
+      // Start when the top of the word reaches the bottom of the screen and finish
+      // at the end of the page, so the letter is seen rising as the word arrives
+      // rather than already being up. Squared, so most of the rise happens while
+      // the word is well in view.
+      const t = Math.max(0, Math.min(1, 1 - left / wordHeight));
+      const next = t * t;
       if (next !== lift) {
         lift = next;
         wake();
