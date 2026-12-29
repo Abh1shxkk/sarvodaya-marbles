@@ -368,9 +368,8 @@ export default function HalftoneWordmarkFooter({
         lx0 = startX + m.measureText(word.slice(0, li)).width;
         lx1 = startX + m.measureText(word.slice(0, li + 1)).width;
         const one = m.measureText(word[li]);
-        liftPx =
-          Math.max(0, (one.actualBoundingBoxDescent || 0) + cap * c) +
-          cap * 0.28;
+        // Exactly the depth of the tail: at the end it rests on the bottom edge.
+        liftPx = Math.max(0, (one.actualBoundingBoxDescent || 0) + cap * c);
       } else {
         liftPx = 0;
       }
