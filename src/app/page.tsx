@@ -117,7 +117,7 @@ export default function Home() {
                 <p className="mt-4 flex-1 text-ink-2">{arm.body}</p>
                 <Link
                   href={arm.href}
-                  className="mt-6 inline-flex w-fit items-baseline gap-2 text-small font-medium"
+                  className="mt-5 inline-flex w-fit items-baseline gap-2 py-1 text-small font-medium"
                 >
                   <span className="link">{arm.cta}</span> <Arrow />
                 </Link>

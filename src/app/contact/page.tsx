@@ -51,7 +51,7 @@ export default function Contact() {
               ))}
             </address>
             <a
-              className="link mt-3 inline-block text-small"
+              className="link mt-2 inline-block py-1 text-small"
               href={site.address.mapUrl}
               rel="noreferrer"
               target="_blank"

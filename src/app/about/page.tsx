@@ -98,7 +98,7 @@ export default function About() {
               </p>
               <Link
                 href="/materials"
-                className="mt-5 inline-flex items-baseline gap-2 text-small font-medium"
+                className="mt-4 inline-flex items-baseline gap-2 py-1 text-small font-medium"
               >
                 <span className="link">Stone library</span> <Arrow />
               </Link>
@@ -115,7 +115,7 @@ export default function About() {
               </p>
               <Link
                 href="/craft"
-                className="mt-5 inline-flex items-baseline gap-2 text-small font-medium"
+                className="mt-4 inline-flex items-baseline gap-2 py-1 text-small font-medium"
               >
                 <span className="link">Craft and method</span> <Arrow />
               </Link>
