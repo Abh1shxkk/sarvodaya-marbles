@@ -1,0 +1,542 @@
+@import "tailwindcss";
+
+/*
+  Sarvodaya design tokens.
+  The palette is taken from the company's own stone: Dholpur beige for paper,
+  Kota blue-black for ink, Udaipur green as the single accent.
+  Primitives are named by stone, semantic tokens by role. Components use roles only.
+*/
+:root {
+  /* primitives */
+  --dholpur-50: oklch(0.965 0.011 85);
+  --dholpur-100: oklch(0.935 0.014 85);
+  --dholpur-200: oklch(0.895 0.017 85);
+  --kota-950: oklch(0.2 0.014 250);
+  --kota-900: oklch(0.25 0.014 250);
+  --kota-700: oklch(0.4 0.013 250);
+  --kota-600: oklch(0.48 0.012 250);
+  --kota-300: oklch(0.78 0.01 250);
+  --udaipur-700: oklch(0.36 0.06 160);
+  --udaipur-300: oklch(0.8 0.06 160);
+  --agra-700: oklch(0.45 0.13 30);
+
+  /* roles */
+  --c-bg: var(--dholpur-50);
+  --c-bg-sunken: var(--dholpur-100);
+  --c-bg-chip: var(--dholpur-200);
+  --c-bg-inverse: var(--kota-950);
+  --c-text: var(--kota-950);
+  --c-text-secondary: var(--kota-700);
+  --c-text-tertiary: var(--kota-600);
+  --c-text-inverse: var(--dholpur-50);
+  --c-text-inverse-secondary: var(--kota-300);
+  --c-accent: var(--udaipur-700);
+  --c-accent-inverse: var(--udaipur-300);
+  --c-danger: var(--agra-700);
+  --c-joint: oklch(0.2 0.014 250 / 0.16);
+  --c-joint-strong: oklch(0.2 0.014 250 / 0.55);
+  --c-joint-inverse: oklch(0.965 0.011 85 / 0.2);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* layout */
+  --margin: clamp(1.25rem, 4vw, 4rem);
+  /* The shell's left edge, for full-bleed blocks whose text must line up with it. */
+  --edge: max(var(--margin), calc((100vw - 100rem) / 2 + var(--margin)));
+  --header-h: 4.25rem;
+}
+
+@theme inline {
+  --color-paper: var(--c-bg);
+  --color-sunken: var(--c-bg-sunken);
+  --color-chip: var(--c-bg-chip);
+  --color-slate: var(--c-bg-inverse);
+  --color-ink: var(--c-text);
+  --color-ink-2: var(--c-text-secondary);
+  --color-ink-3: var(--c-text-tertiary);
+  --color-on-slate: var(--c-text-inverse);
+  --color-on-slate-2: var(--c-text-inverse-secondary);
+  --color-accent: var(--c-accent);
+  --color-accent-on-slate: var(--c-accent-inverse);
+  --color-danger: var(--c-danger);
+  --color-joint: var(--c-joint);
+  --color-joint-strong: var(--c-joint-strong);
+  --color-joint-on-slate: var(--c-joint-inverse);
+
+  --font-serif:
+    var(--font-display), "Bodoni 72", Didot, "Iowan Old Style",
+    "Palatino Linotype", Georgia, serif;
+  --font-sans:
+    var(--font-hanken), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+
+  /* type scale: size / line-height / tracking travel together */
+  --text-mega: clamp(3.75rem, 0.5rem + 15vw, 17rem);
+  --text-mega--line-height: 0.88;
+  --text-mega--font-weight: 500;
+  --text-mega--letter-spacing: -0.045em;
+  --text-display: clamp(2.5rem, 1.1rem + 6.2vw, 6.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--font-weight: 500;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(2.25rem, 1.2rem + 3.9vw, 4.75rem);
+  --text-title--line-height: 1.04;
+  --text-title--font-weight: 500;
+  --text-title--letter-spacing: -0.025em;
+  --text-heading: clamp(1.625rem, 1.25rem + 1.3vw, 2.25rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--font-weight: 500;
+  --text-heading--letter-spacing: -0.02em;
+  --text-subheading: 1.3125rem;
+  --text-subheading--line-height: 1.3;
+  --text-subheading--font-weight: 500;
+  --text-lede: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  --text-lede--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.07em;
+}
+
+@layer base {
+  /* A slim, square scrollbar in the site's own ink and paper. */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--kota-700) var(--dholpur-100);
+  }
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--dholpur-100);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--kota-700);
+      border: 2px solid var(--dholpur-100);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--kota-950);
+    }
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-block-start: calc(var(--header-h) + 1.5rem);
+    background: var(--c-bg);
+  }
+
+  body {
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--udaipur-700);
+    color: var(--dholpur-50);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+  }
+  .on-slate :focus-visible {
+    outline-color: var(--c-accent-inverse);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Headline type: pin Bodoni's optical size to a text cut so the thin strokes
+     stay visible at any size, and give the largest sizes a little more weight. */
+  .font-serif {
+    font-variation-settings: "opsz" 18;
+  }
+
+  /* ---------- layout primitives ---------- */
+
+  .shell {
+    width: 100%;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  /* Twelve columns with hairline-free gutters; sections place onto shared edges. */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .joint-t {
+    border-block-start: 1px solid var(--c-joint);
+  }
+  .joint-b {
+    border-block-end: 1px solid var(--c-joint);
+  }
+
+  .label {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- links and buttons ---------- */
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+    text-decoration-color: var(--c-joint-strong);
+    transition: text-decoration-color 150ms ease;
+  }
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    font-weight: 500;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease,
+      scale 150ms var(--ease-out);
+  }
+  .btn:not(:disabled):active {
+    scale: 0.97;
+  }
+  .btn-solid {
+    background: var(--c-text);
+    color: var(--c-text-inverse);
+  }
+  .btn-line {
+    border-color: var(--c-joint-strong);
+    color: var(--c-text);
+  }
+  .on-slate .btn-solid {
+    background: var(--c-text-inverse);
+    color: var(--c-text);
+  }
+  .on-slate .btn-line {
+    border-color: var(--c-joint-inverse);
+    color: var(--c-text-inverse);
+  }
+  @media (hover: hover) {
+    .btn-solid:hover {
+      background: var(--c-accent);
+    }
+    .btn-line:hover {
+      border-color: currentColor;
+    }
+    .on-slate .btn-solid:hover {
+      background: var(--c-accent-inverse);
+    }
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: progress;
+  }
+
+  /* Arrow that travels a few pixels on hover: direction, not decoration. */
+  .arrow,
+  .arrow-up {
+    display: inline-block;
+    transition: translate 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover .arrow,
+    button:hover .arrow {
+      translate: 4px 0;
+    }
+    a:hover .arrow-up {
+      translate: 2px -2px;
+    }
+  }
+
+  /* ---------- photographs from the archive ---------- */
+
+  .plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    outline: 1px solid oklch(0 0 0 / 0.1);
+    outline-offset: -1px;
+  }
+
+  /* ---------- entrances (first load and rare moments only) ---------- */
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+      filter: blur(4px);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  .enter {
+    animation: rise 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 100ms);
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 600ms var(--ease-out),
+      translate 600ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 100ms);
+  }
+  [data-reveal][data-shown="true"] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .enter {
+      animation-name: fade;
+      animation-duration: 300ms;
+    }
+    [data-reveal] {
+      translate: none;
+      transition: opacity 300ms ease;
+    }
+    .arrow {
+      transition: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* ---------- form controls ---------- */
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.875rem;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--c-text);
+    background: oklch(1 0 0 / 0.45);
+    border: 1px solid var(--c-joint-strong);
+    border-radius: 0;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  .field::placeholder {
+    color: var(--c-text-tertiary);
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 0;
+    background: oklch(1 0 0 / 0.7);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--c-danger);
+  }
+  select.field {
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 1.25rem) 55%,
+      calc(100% - 0.9rem) 55%;
+    background-size:
+      0.35rem 0.35rem,
+      0.35rem 0.35rem;
+    background-repeat: no-repeat;
+    padding-inline-end: 2.5rem;
+  }
+  textarea.field {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  /* ---------- colour themes ----------
+     Each is a field of one catalogue stone. A theme only reassigns the role
+     tokens, so every component inside it (links, buttons, joints) follows. */
+  .theme-udaipur,
+  .theme-agra,
+  .theme-jaisalmer,
+  .theme-kota {
+    background: var(--c-bg);
+    color: var(--c-text);
+  }
+  /* Udaipur green marble: dark */
+  .theme-udaipur {
+    --c-bg: oklch(0.27 0.045 160);
+    --c-bg-sunken: oklch(0.31 0.05 160);
+    --c-bg-chip: oklch(0.35 0.05 160);
+    --c-bg-inverse: var(--dholpur-50);
+    --c-text: var(--dholpur-50);
+    --c-text-secondary: oklch(0.87 0.03 150);
+    --c-text-tertiary: oklch(0.78 0.035 150);
+    --c-text-inverse: oklch(0.22 0.04 160);
+    --c-accent: oklch(0.87 0.09 92);
+    --c-joint: oklch(0.965 0.011 85 / 0.2);
+    --c-joint-strong: oklch(0.965 0.011 85 / 0.55);
+  }
+  /* Red Agra sandstone: dark */
+  .theme-agra {
+    --c-bg: oklch(0.38 0.1 35);
+    --c-bg-sunken: oklch(0.42 0.105 35);
+    --c-bg-chip: oklch(0.46 0.1 35);
+    --c-bg-inverse: var(--dholpur-50);
+    --c-text: var(--dholpur-50);
+    --c-text-secondary: oklch(0.91 0.03 60);
+    --c-text-tertiary: oklch(0.85 0.04 60);
+    --c-text-inverse: oklch(0.25 0.06 35);
+    --c-accent: oklch(0.9 0.08 90);
+    --c-joint: oklch(0.965 0.011 85 / 0.22);
+    --c-joint-strong: oklch(0.965 0.011 85 / 0.55);
+  }
+  /* Jaisalmer yellow limestone: light */
+  .theme-jaisalmer {
+    --c-bg: oklch(0.9 0.058 88);
+    --c-bg-sunken: oklch(0.86 0.065 88);
+    --c-bg-chip: oklch(0.82 0.07 88);
+    --c-text-secondary: oklch(0.36 0.02 250);
+    --c-text-tertiary: oklch(0.42 0.02 250);
+    --c-accent: oklch(0.4 0.11 35);
+    --c-joint: oklch(0.2 0.014 250 / 0.2);
+  }
+  /* Kota blue limestone: light */
+  .theme-kota {
+    --c-bg: oklch(0.9 0.02 240);
+    --c-bg-sunken: oklch(0.86 0.024 240);
+    --c-bg-chip: oklch(0.82 0.026 240);
+    --c-text-secondary: oklch(0.36 0.02 250);
+    --c-text-tertiary: oklch(0.42 0.02 250);
+    --c-joint: oklch(0.2 0.014 250 / 0.2);
+  }
+  .theme-udaipur :focus-visible,
+  .theme-agra :focus-visible {
+    outline-color: var(--c-accent);
+  }
+
+  /* ---------- marble ----------
+     A drawn surface, not a photograph: fractal noise turned into thin contour
+     lines for veins, over a second, softer layer of clouding. The tiles stitch,
+     so the field repeats without a seam. It is used as a ground for type, never
+     to stand in for a real stone. */
+  .marble {
+    background-color: var(--c-bg);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='900'%3E%3Cfilter id='v' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.011' numOctaves='6' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.37 0 0 0 0 0.42 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 0 0 0 0 0 0 0 0 .02 .3 .02 0 0 0 0 0 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='1100'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.004' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.42 0 0 0 0 0.38 0 1 0 0 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='.3'/%3E%3C/svg%3E");
+    background-size:
+      1400px 900px,
+      1100px 1100px;
+  }
+  /* The same veining in pale lines, for dark grounds. */
+  .marble-dark {
+    background-color: var(--c-bg-inverse);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='900'%3E%3Cfilter id='v' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.011' numOctaves='6' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.91 0 0 0 0 0.86 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 0 0 0 0 0 0 0 0 .02 .3 .02 0 0 0 0 0 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E");
+    background-size: 1400px 900px;
+  }
+
+  /* ---------- scroll progress ---------- */
+  .progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    transform-origin: left;
+    scale: var(--progress, 0) 1;
+    background: var(--c-accent);
+  }
+
+  /* ---------- small interactions ---------- */
+  /* A photograph breathes a little inside its frame when its link is hovered. */
+  .zoom-frame {
+    overflow: hidden;
+  }
+  .zoom-frame img {
+    transition: scale 700ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover .zoom-frame img,
+    button:hover .zoom-frame img {
+      scale: 1.04;
+    }
+  }
+  /* An icon that sits beside text. */
+  .icon {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+    stroke-width: 1.5;
+  }
+  /* A row that draws its rule in the accent colour on hover. */
+  .row-link {
+    position: relative;
+  }
+  .row-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left;
+    scale: 0 1;
+    transition: scale 400ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .row-link:hover::after {
+      scale: 1 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zoom-frame img,
+    .row-link::after {
+      transition: none;
+    }
+  }
+}
